@@ -26,6 +26,9 @@ public:
 	UFUNCTION(BlueprintImplementableEvent, Category = "Spawn")
 	void ReceiveOnSpawn();
 
+	UFUNCTION(BlueprintImplementableEvent, Category = "Pause")
+	void ReceiveOnPause();
+
 protected:
 	virtual void BeginPlay() override;
 	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
@@ -94,8 +97,12 @@ private:
 	UPROPERTY(EditAnywhere, Category = "Input", meta = (AllowPrivateAccess = "true"))
 	class UInputAction* ShootAction;
 
+	UPROPERTY(EditAnywhere, Category = "Input", meta = (AllowPrivateAccess = "true"))
+	class UInputAction* PauseAction;
+
 	void Move(const struct FInputActionValue& Value);
 	void Look(const struct FInputActionValue& Value);
+	void Pause(const struct FInputActionValue& Value);
 
 	void StartBoost(const struct FInputActionValue& Value);
 	void StopBoost(const struct FInputActionValue& Value);

@@ -104,6 +104,11 @@ void APlayerSpaceship::Move(const FInputActionValue& Value)
 	}
 }
 
+void APlayerSpaceship::Pause(const FInputActionValue& Value)
+{
+	ReceiveOnPause();
+}
+
 void APlayerSpaceship::Look(const FInputActionValue& Value)
 {
 	if (SpaceshipMovementComponent)
@@ -280,6 +285,8 @@ void APlayerSpaceship::SetupPlayerInputComponent(UInputComponent* PlayerInputCom
 
 		EnhancedInputComponent->BindAction(ShootAction, ETriggerEvent::Started, this, &APlayerSpaceship::StartShoot);
 		EnhancedInputComponent->BindAction(ShootAction, ETriggerEvent::Completed, this, &APlayerSpaceship::StopShoot);
+
+		EnhancedInputComponent->BindAction(PauseAction, ETriggerEvent::Started, this, &APlayerSpaceship::Pause);
 
 		PlayerInputComponent->BindKey(DebugTakeDamageKey, IE_Pressed, this, &APlayerSpaceship::DebugTakeDamage);
 		PlayerInputComponent->BindKey(DebugHealKey, IE_Pressed, this, &APlayerSpaceship::DebugHeal);
