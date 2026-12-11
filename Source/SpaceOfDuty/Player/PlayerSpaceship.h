@@ -29,6 +29,12 @@ public:
 	UFUNCTION(BlueprintImplementableEvent, Category = "Pause")
 	void ReceiveOnPause();
 
+	UFUNCTION(BlueprintImplementableEvent, Category = "Pause")
+	void ReceiveOnScoreboardMenuEnabled();
+
+	UFUNCTION(BlueprintImplementableEvent, Category = "Pause")
+	void ReceiveOnScoreboardMenuDisabled();
+
 protected:
 	virtual void BeginPlay() override;
 	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
@@ -100,9 +106,14 @@ private:
 	UPROPERTY(EditAnywhere, Category = "Input", meta = (AllowPrivateAccess = "true"))
 	class UInputAction* PauseAction;
 
+	UPROPERTY(EditAnywhere, Category = "Input", meta = (AllowPrivateAccess = "true"))
+	class UInputAction* ScoreboardMenuAction;
+
 	void Move(const struct FInputActionValue& Value);
 	void Look(const struct FInputActionValue& Value);
 	void Pause(const struct FInputActionValue& Value);
+	void EnableScoreboardMenu(const struct FInputActionValue& Value);
+	void DisableScoreboardMenu(const struct FInputActionValue& Value);
 
 	void StartBoost(const struct FInputActionValue& Value);
 	void StopBoost(const struct FInputActionValue& Value);

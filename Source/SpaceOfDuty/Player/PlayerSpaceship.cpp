@@ -109,6 +109,16 @@ void APlayerSpaceship::Pause(const FInputActionValue& Value)
 	ReceiveOnPause();
 }
 
+void APlayerSpaceship::EnableScoreboardMenu(const FInputActionValue& Value)
+{
+	ReceiveOnScoreboardMenuEnabled();
+}
+
+void APlayerSpaceship::DisableScoreboardMenu(const FInputActionValue& Value)
+{
+	ReceiveOnScoreboardMenuDisabled();
+}
+
 void APlayerSpaceship::Look(const FInputActionValue& Value)
 {
 	if (SpaceshipMovementComponent)
@@ -285,6 +295,10 @@ void APlayerSpaceship::SetupPlayerInputComponent(UInputComponent* PlayerInputCom
 
 		EnhancedInputComponent->BindAction(ShootAction, ETriggerEvent::Started, this, &APlayerSpaceship::StartShoot);
 		EnhancedInputComponent->BindAction(ShootAction, ETriggerEvent::Completed, this, &APlayerSpaceship::StopShoot);
+
+		EnhancedInputComponent->BindAction(ScoreboardMenuAction, ETriggerEvent::Started, this, &APlayerSpaceship::EnableScoreboardMenu);
+		EnhancedInputComponent->BindAction(ScoreboardMenuAction, ETriggerEvent::Completed, this, &APlayerSpaceship::DisableScoreboardMenu);
+		EnhancedInputComponent->BindAction(ScoreboardMenuAction, ETriggerEvent::Canceled, this, &APlayerSpaceship::DisableScoreboardMenu);
 
 		EnhancedInputComponent->BindAction(PauseAction, ETriggerEvent::Started, this, &APlayerSpaceship::Pause);
 
